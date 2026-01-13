@@ -1,0 +1,119 @@
+# camera.py 設定ファイル
+
+# 話者認証設定
+speaker_recognition:
+  # 使用する認識器タイプ: 'dl' (ディープラーニング) または 'svm'
+  type: dl
+
+  # 認証キャッシュ時間（秒）- 一度認証されると、この時間は再認証をスキップ
+  verification_cache_duration: 15
+  # 音声エネルギー閾値 - これ以下のRMS値は無音として処理をスキップ
+  energy_threshold: 0.004
+
+  # --- DLモデル設定 ---
+  # モデルファイルのパス（プロジェクトルートからの相対パス）
+  model_path: speaker_model_dl.keras
+  # MFCC特徴量の数
+  n_mfcc: 13
+  # シーケンスの最大長（フレーム数）
+  max_len: 100
+  # 確信度の閾値（これ以下は未登録と判定）
+  confidence_threshold: 0.5
+
+  # --- SVMモデル設定（type: svmの場合に使用）---
+  # svm_model_path: speaker_model_svc.pkl
+  # kernel: rbf
+  # C: 1.0
+  # gamma: scale
+
+  # --- 学習データディレクトリ ---
+  my_voice_dir: my_voice_samples
+  others_voice_dir: others_voice_samples
+
+# ウェイク（起動）設定
+wake:
+  # 手を下げてからアクティブ状態を維持する時間（秒）
+  duration: 10.0
+
+# ジェスチャー認識設定
+gesture:
+  # 手を挙げたと判定する閾値（履歴の平均がこれ以上）
+  raise_start_threshold: 0.6
+  # 手を下げたと判定する閾値（履歴の平均がこれ以下）
+  raise_stop_threshold: 0.4
+
+# 音声認識設定
+speech_recognition:
+  # 無音と判定する時間（秒）
+  non_speaking_duration: 0.2
+  # ポーズ検出の閾値（秒）
+  pause_threshold: 0.5
+  # 最小フレーズ長（秒）
+  phrase_threshold: 0.1
+  # 最大フレーズ長（秒）
+  phrase_time_limit: 3
+
+# アプリレイアウト定義
+# 音声コマンドで指定したレイアウトを適用
+layouts:
+  タスク:
+    - path: "C:\\Program Files\\WindowsApps\\MSTeams_25153.1010.3727.5483_x64__8wekyb3d8bbwe\\ms-teams.exe"
+      title: "Teams"
+      x: 0
+      y: 0
+      width: 960
+      height: 1040
+    - path: "C:\\Users\\81708\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe"
+      title: "Visual Studio Code"
+      x: 960
+      y: 0
+      width: 960
+      height: 1040
+
+  人工知能:
+    - path: "C:\\Program Files\\WindowsApps\\MSTeams_25153.1010.3727.5483_x64__8wekyb3d8bbwe\\ms-teams.exe"
+      title: "Teams"
+      x: 0
+      y: 0
+      width: 640
+      height: 1040
+    - path: "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE"
+      title: "word"
+      x: 640
+      y: 0
+      width: 1280
+      height: 1040
+
+  よろしくお願いします:
+    - path: "C:\\Program Files\\WindowsApps\\MSTeams_25153.1010.3727.5483_x64__8wekyb3d8bbwe\\ms-teams.exe"
+      title: "Teams"
+      x: 0
+      y: 0
+      width: 960
+      height: 1040
+    - path: "notepad.exe"
+      title: "無題 - メモ帳"
+      x: 960
+      y: 0
+      width: 960
+      height: 1040
+
+  プログラミング:
+    - path: "C:\\Users\\81708\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe"
+      title: "Visual Studio Code"
+      x: 960
+      y: 0
+      width: 960
+      height: 1040
+    - path: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+      title: "Google chrome"
+      x: 0
+      y: 0
+      width: 960
+      height: 1040
+    - path: "C:\\xampp\\xampp-control.exe"
+      title: "xampp"
+      x: 50
+      y: 50
+      width: 800
+      height: 600

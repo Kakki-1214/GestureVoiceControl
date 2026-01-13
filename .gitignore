@@ -1,0 +1,74 @@
+# Build outputs
+build/
+dist/
+Output/
+*.spec
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+.local/
+
+# Model files (large binary files)
+*.pt
+*.pkl
+*.keras
+*.h5
+*.onnx
+*.pth
+*.bin
+*.model
+*.weights
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local config (user-specific)
+config.local.yaml
+
+# Voice samples (user data)
+my_voice_samples/
+others_voice_samples/
+waveform_comparisons/
+
+# Audio files
+*.wav
+*.mp3
+*.m4a
+
+# Archive
+_archive/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Archives
+*.zip
+*.tar.gz
+
+# Data directories
+data/
+datasets/
